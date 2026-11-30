@@ -21,14 +21,16 @@ func decode(data []byte) (*image.NRGBA, error) {
 	if err != nil {
 		return nil, err
 	}
+	bounds := source.Bounds()
 	out := image.NewNRGBA(image.Rect(0, 0, w, h))
 	for y := 0; y < h; y++ {
 		for x := 0; x < w; x++ {
-			p := color.NRGBAModel.Convert(source.At(x+source.Bounds().Min.X, y+source.Bounds().Min.Y)).(color.NRGBA)
-			if p.A != 255 {
+			pixel := source.At(x+bounds.Min.X, y+bounds.Min.Y)
+			// Validate alpha before converting 16-bit PNG samples to 8 bits.
+			if _, _, _, alpha := pixel.RGBA(); alpha != 0xffff {
 				return nil, fmt.Errorf("焦层输入必须不透明")
 			}
-			out.SetNRGBA(x, y, p)
+			out.SetNRGBA(x, y, color.NRGBAModel.Convert(pixel).(color.NRGBA))
 		}
 	}
 	return out, nil
