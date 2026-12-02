@@ -49,10 +49,10 @@ async function process(input) {
     reportFor(error, id);
   }
 }
-async function reset() {
+async function resetFrom(path) {
   const id = ++revision;
   try {
-    const input = await get('/api/demo');
+    const input = await get(path);
     if (id === revision) {
       set(input);
       await process(input);
@@ -60,6 +60,12 @@ async function reset() {
   } catch (error) {
     reportFor(error, id);
   }
+}
+function reset() {
+  return resetFrom('/api/demo');
+}
+function resetRepeats() {
+  return resetFrom('/api/demo-repeats');
 }
 form.addEventListener('submit', event => {
   event.preventDefault();
@@ -70,6 +76,7 @@ form.addEventListener('submit', event => {
   }
 });
 byId('demo').addEventListener('click', reset);
+byId('demo-repeats').addEventListener('click', resetRepeats);
 save.addEventListener('click', () => download('focus-strata-result.json', JSON.stringify(output, null, 2)));
 bindAsset(byId('asset'), edit.read, set, process, report);
 reset();

@@ -10,7 +10,14 @@ export function table(headers, rows) {
   const body = tab.createTBody();
   for (const row of rows) {
     const tr = body.insertRow();
-    for (const value of row) tr.insertCell().textContent = value ?? '—';
+    for (const value of row) {
+      const cell = tr.insertCell();
+      if (value instanceof Node) {
+        cell.append(value);
+      } else {
+        cell.textContent = value ?? '—';
+      }
+    }
   }
   const wrap = element('div');
   wrap.className = 'scroll';

@@ -1,6 +1,6 @@
 import { element } from './dom.js';
 import { gallery } from './images.js';
-import { summary } from './summary.js';
+import { summary, repeatNotice } from './summary.js';
 import { inspect } from './inspect.js';
 export function present(target, data) {
   const images = gallery([{
@@ -16,5 +16,11 @@ export function present(target, data) {
     label: '下载置信度图',
     name: 'confidence.png'
   }]);
-  target.replaceChildren(element('h2', `共同视野 · ${data.width} × ${data.height}`), images, inspect(images, data), summary(data));
+  target.replaceChildren(
+    element('h2', `共同视野 · ${data.width} × ${data.height}`),
+    images,
+    inspect(images, data),
+    summary(data),
+    repeatNotice(data)
+  );
 }

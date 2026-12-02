@@ -10,11 +10,18 @@ type fused struct {
 	photo, sources *image.NRGBA
 	confidence     *image.Gray
 	counts         []int
+	evidence       []float64
+	evidencePix    []int
 }
 
 func merge(stack []frame, maps []integral, box image.Rectangle, r request) fused {
 	bounds := box.Sub(box.Min)
-	out := fused{image.NewNRGBA(bounds), image.NewNRGBA(bounds), image.NewGray(bounds), make([]int, len(stack))}
+	out := fused{
+		photo:      image.NewNRGBA(bounds),
+		sources:    image.NewNRGBA(bounds),
+		confidence: image.NewGray(bounds),
+		counts:     make([]int, len(stack)),
+	}
 	scores, w := make([]float64, len(stack)), make([]float64, len(stack))
 	for y := box.Min.Y; y < box.Max.Y; y++ {
 		for x := box.Min.X; x < box.Max.X; x++ {

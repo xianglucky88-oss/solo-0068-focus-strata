@@ -1,4 +1,5 @@
 import { element } from './dom.js';
+import { fileLink } from './download.js';
 import { planeColors } from './summary.js';
 export function inspect(gallery, data) {
   const out = element('p', '点击合成图查看参考帧坐标、来源和置信度');
@@ -15,12 +16,22 @@ export function inspect(gallery, data) {
     ctx.drawImage(img, 0, 0);
     return ctx.getImageData(x, y, 1, 1).data;
   }
+  function repeatText(p) {
+    if (!p) return '';
+    const shots = p.shots ?? p.captures ?? p.frames ?? 1;
+    if (shots >= 2) {
+      const evidence = typeof p.evidence === 'number' ? p.evidence : (p.repeat_evidence ?? 1);
+      return ` · 复拍 ${shots} 张 · 静止证据 ${(100 * evidence).toFixed(0)}%`;
+    }
+    return ' · 单张采集（无复拍依据）';
+  }
   function probe(x, y) {
     if (!source.complete || !confidence.complete || !source.naturalWidth || !confidence.naturalWidth) return;
     const color = '#' + Array.from(pixel(source, x, y).slice(0, 3), value => value.toString(16).padStart(2, '0')).join('');
     const index = planeColors.indexOf(color),
       certainty = pixel(confidence, x, y)[0];
-    out.textContent = `(${x + data.x}, ${y + data.y}) · ${data.planes[index]?.name ?? '未知平面'} · 置信度 ${(100 * certainty / 255).toFixed(1)}%`;
+    const plane = data.planes[index];
+    out.textContent = `(${x + data.x}, ${y + data.y}) · ${plane?.name ?? '未知平面'} · 置信度 ${(100 * certainty / 255).toFixed(1)}%${repeatText(plane)}`;
   }
   photo.addEventListener('click', event => {
     const rect = photo.getBoundingClientRect();

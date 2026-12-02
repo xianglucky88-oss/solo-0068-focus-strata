@@ -159,3 +159,43 @@ output {
     grid-template-columns:1fr;
   }
 }
+
+.repeat-ok {
+  color: #9fe0b0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.repeat-missing {
+  color: #ffcf8a;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: help;
+}
+
+.repeat-notice {
+  margin-top: .8rem;
+  padding: .7rem .9rem;
+  border: 1px solid #43555a;
+  border-left: 3px solid var(--accent);
+  border-radius: .5rem;
+  background: rgba(239, 209, 128, .06);
+}
+
+.repeat-notice p {
+  margin: .25rem 0;
+  color: #c6d0cc;
+}
+
+.repeat-notice strong {
+  color: var(--accent);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: #0e171a;
+  border: 1px solid #3a4a4f;
+  border-radius: .25rem;
+  padding: 0 .3em;
+  font-size: .9em;
+}
