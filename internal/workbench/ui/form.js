@@ -32,6 +32,15 @@ export function mount(form, update) {
     return [key, control];
   });
   return input => {
-    for (const [key, control] of controls) control.value = input[key] ?? '';
+    for (const [key, control] of controls) {
+      const value = input[key];
+      if (control.tagName === 'SELECT') {
+        control.value = value && Array.from(control.options).some(option => option.value === value)
+          ? value
+          : control.options[0].value;
+      } else {
+        control.value = value ?? '';
+      }
+    }
   };
 }

@@ -52,7 +52,13 @@ async function process(input) {
 async function reset() {
   const id = ++revision;
   try {
-    const input = await get('/api/demo');
+    let channel = 'color';
+    try {
+      channel = edit.read().channel === 'gray16' ? 'gray16' : 'color';
+    } catch {
+      // An empty or hand-edited advanced JSON box still loads a valid demo.
+    }
+    const input = await get(channel === 'gray16' ? '/api/demo-gray' : '/api/demo');
     if (id === revision) {
       set(input);
       await process(input);

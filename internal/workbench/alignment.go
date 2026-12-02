@@ -1,12 +1,26 @@
 package workbench
 
 func register(stack []frame, radius int) {
-	if radius == 0 {
-		return
+	lights := make([][]float64, len(stack))
+	for i, f := range stack {
+		lights[i] = f.light
 	}
 	w, h := stack[0].rgb.Rect.Dx(), stack[0].rgb.Rect.Dy()
-	for i := 1; i < len(stack); i++ {
-		ref, src := stack[0].light, stack[i].light
+	shifts := alignLights(lights, w, h, radius)
+	for i := range stack {
+		stack[i].shift = shifts[i]
+	}
+}
+
+// alignLights picks the lowest-cost integer shift for every light field after
+// the first one. A zero shift wins exact ties so identical planes stay put.
+func alignLights(lights [][]float64, w, h, radius int) []offset {
+	shifts := make([]offset, len(lights))
+	if radius == 0 {
+		return shifts
+	}
+	for i := 1; i < len(lights); i++ {
+		ref, src := lights[0], lights[i]
 		best := offset{}
 		bestCost := cost(ref, src, w, h, radius, best)
 		for dy := -radius; dy <= radius; dy++ {
@@ -18,6 +32,7 @@ func register(stack []frame, radius int) {
 				}
 			}
 		}
-		stack[i].shift = best
+		shifts[i] = best
 	}
+	return shifts
 }

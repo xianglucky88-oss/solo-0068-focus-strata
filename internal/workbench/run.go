@@ -4,6 +4,9 @@ func run(r request) (result, error) {
 	if err := validate(r); err != nil {
 		return result{}, err
 	}
+	if r.Channel == "gray16" {
+		return runGray(r)
+	}
 	stack, err := load(r.Planes)
 	if err != nil {
 		return result{}, err

@@ -1,4 +1,8 @@
 export const fields = [{
+  key: 'channel',
+  label: '输入通道',
+  options: [['color', '彩色焦层'], ['gray16', '暗场灰度 · 16 位定量']]
+}, {
   key: 'shift',
   label: '允许的最大平移 (px)',
   min: 0,

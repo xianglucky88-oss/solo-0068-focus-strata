@@ -6,6 +6,9 @@ type request struct {
 	Radius    int     `json:"radius"`
 	Mode      string  `json:"mode"`
 	Sharpness float64 `json:"sharpness"`
+	// Channel selects the color focus stack ("color", default) or the
+	// quantitative 16-bit grayscale fusion ("gray16").
+	Channel string `json:"channel"`
 }
 type Plane struct {
 	Name string `json:"name"`
