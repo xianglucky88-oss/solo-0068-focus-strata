@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>刻线缺口取证 · 焦层</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/gap/gap.css">
+  </head>
+  <body>
+    <header>
+      <div class="shell">
+        <h1>刻线缺口取证比对</h1>
+        <p>同一试件抛光前后两组焦层：先核对两端标记身份，再按实体格网比较新增、恢复与不可比较范围。</p>
+        <p><a href="/index.html">返回焦点堆栈</a></p>
+      </div>
+    </header>
+    <main class="shell gap-shell">
+      <div class="toolbar">
+        <button id="demo" type="button">载入演示</button>
+        <button id="run" type="button">运行比对</button>
+        <button id="save" type="button" disabled>下载结果</button>
+        <span id="status" role="status"></span>
+      </div>
+      <div class="gap-layout">
+        <section aria-label="输入">
+          <details open>
+            <summary>取证请求 JSON</summary>
+            <label>
+              请求
+              <textarea id="request" rows="14" spellcheck="false"
+                placeholder="粘贴 /api/inspect 同结构 JSON，或先载入演示"></textarea>
+            </label>
+            <label>
+              载入请求文件
+              <input type="file" id="json-file" accept=".json,application/json">
+            </label>
+          </details>
+          <ul class="hint">
+            <li>相对对比度 =（刻线读数 − 底面读数）/ 同片为正的底面读数。</li>
+            <li>整体变暗、局部失焦不会被判成新增缺口；证据不足的格报不可比较。</li>
+            <li>点击任意格的证据，可回看所用原片与片内取样位置。</li>
+          </ul>
+        </section>
+        <section id="result" aria-label="比对结果" aria-live="polite">
+          <p>等待比对结果</p>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/gap/gap-app.js"></script>
+  </body>
+</html>
