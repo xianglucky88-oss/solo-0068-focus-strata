@@ -1,3 +1,28 @@
-/dist/
-/*.exe
+# Build and test output
 /focus-strata
+/bin/
+/build/
+/dist/
+/out/
+/coverage/
+*.exe
+*.test
+*.prof
+coverage.out
+
+# Local environment overrides
+.env
+.env.*
+.envrc
+!.env.example
+!.env.sample
+!.env.template
+!.env.*.example
+!.env.*.sample
+!.env.*.template
+
+# Local OS and editor files
+.DS_Store
+Thumbs.db
+/.idea/
+/.vscode/
