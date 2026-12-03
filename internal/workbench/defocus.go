@@ -6,7 +6,7 @@ import (
 	"math"
 )
 
-func expose(source *image.NRGBA, band int, shift offset) *image.NRGBA {
+func expose(source *image.NRGBA, band int, shift intOffset) *image.NRGBA {
 	out := image.NewNRGBA(source.Rect)
 	w, h := source.Rect.Dx(), source.Rect.Dy()
 	centers := [3]float64{.19, .50, .81}

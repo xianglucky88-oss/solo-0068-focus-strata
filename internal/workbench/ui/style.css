@@ -146,6 +146,42 @@ a {
   overflow:auto;
 }
 
+#marker-editor {
+  margin-top:1.2rem;
+  border-top:1px solid #43555a;
+  padding-top:1rem;
+}
+
+#marker-editor canvas {
+  touch-action:none;
+  cursor:crosshair;
+  border:1px solid #59696e;
+  border-radius:.35rem;
+}
+
+.marker-list {
+  margin-top:.6rem;
+  max-height:14rem;
+}
+
+.marker-row {
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  padding:.3rem 0;
+  border-bottom:1px solid #2b3a3f;
+  font-size:.92rem;
+}
+
+.marker-row span:nth-child(2) {
+  flex:1;
+  min-width:0;
+}
+
+.marker-row button {
+  padding:.15em .5em;
+}
+
 .error {
   color:#ffb9a7;
 }

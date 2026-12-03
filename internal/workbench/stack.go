@@ -9,7 +9,7 @@ type frame struct {
 	name  string
 	rgb   *image.NRGBA
 	light []float64
-	shift offset
+	shift shift
 }
 
 func load(planes []Plane) ([]frame, error) {

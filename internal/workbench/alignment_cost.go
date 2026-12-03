@@ -2,7 +2,7 @@ package workbench
 
 import "math"
 
-func cost(ref, moving []float64, w, h, margin int, s offset) float64 {
+func cost(ref, moving []float64, w, h, margin int, s intOffset) float64 {
 	diff := 0.0
 	for y := margin; y < h-margin; y += 3 {
 		for x := margin; x < w-margin; x += 3 {

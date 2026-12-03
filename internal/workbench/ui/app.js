@@ -5,6 +5,7 @@ import { status } from './status.js';
 import { download } from './download.js';
 import { present } from './result.js';
 import { bindAsset } from './asset.js';
+import { mountMarkerEditor } from './markers.js';
 const byId = id => document.getElementById(id);
 const form = byId('controls');
 const save = byId('save');
@@ -22,9 +23,29 @@ const setFields = mount(form, (key, value) => {
   }
 });
 const edit = editor(byId('request'), byId('json-file'), setFields, report);
+const { sync: syncMarkers, refresh: refreshMarkers } = mountMarkerEditor(
+  byId('marker-editor'),
+  () => {
+    try {
+      return edit.read();
+    } catch {
+      return { planes: [], markers: [] };
+    }
+  },
+  markers => {
+    try {
+      edit.write({ ...edit.read(), markers });
+      refreshMarkers();
+    } catch (error) {
+      report(error);
+    }
+  },
+  text => message(text, true)
+);
 const set = value => {
   edit.write(value);
   setFields(value);
+  syncMarkers(value);
 };
 let output,
   revision = 0;
