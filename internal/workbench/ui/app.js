@@ -4,7 +4,7 @@ import { editor } from './request.js';
 import { status } from './status.js';
 import { download } from './download.js';
 import { present } from './result.js';
-import { bindAsset } from './asset.js';
+import { bindAsset, bindMaskAsset } from './asset.js';
 const byId = id => document.getElementById(id);
 const form = byId('controls');
 const save = byId('save');
@@ -70,6 +70,19 @@ form.addEventListener('submit', event => {
   }
 });
 byId('demo').addEventListener('click', reset);
+byId('mask-demo').addEventListener('click', async () => {
+  const id = ++revision;
+  try {
+    const input = await get('/api/mask-demo');
+    if (id === revision) {
+      set(input);
+      await process(input);
+    }
+  } catch (error) {
+    reportFor(error, id);
+  }
+});
 save.addEventListener('click', () => download('focus-strata-result.json', JSON.stringify(output, null, 2)));
 bindAsset(byId('asset'), edit.read, set, process, report);
+bindMaskAsset(byId('mask-media'), edit.read, set, process, report);
 reset();

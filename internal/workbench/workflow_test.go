@@ -52,7 +52,7 @@ func TestHTTPWorkflow(t *testing.T) {
 
 func TestIdenticalPlanes(t *testing.T) {
 	r := demo()
-	r.Planes = []Plane{r.Planes[0], {"copy", r.Planes[0].PNG}}
+	r.Planes = []Plane{r.Planes[0], {Name: "copy", PNG: r.Planes[0].PNG}}
 	out, err := run(r)
 	if err != nil {
 		t.Fatal(err)

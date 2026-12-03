@@ -16,6 +16,7 @@
     <main class="shell">
       <div class="toolbar">
         <button id="demo" type="button">载入演示</button>
+        <button id="mask-demo" type="button">载入遮罩演示</button>
         <button form="controls" id="run">运行处理</button>
         <button id="save" type="button" disabled>下载结果</button>
         <span id="status" role="status"></span>
@@ -25,6 +26,7 @@
           <form id="controls"></form>
           <div id="asset">
             <label>载入同尺寸 PNG 序列<input type="file" accept=".png,image/png" id="media" multiple></label>
+            <label>载入逐像素遮罩 PNG（可选，与焦层同尺寸、按顺序对应；白/不透明＝有效，黑/透明＝无效）<input type="file" accept=".png,image/png" id="mask-media" multiple></label>
           </div>
           <details>
             <summary>高级 JSON 输入</summary>
