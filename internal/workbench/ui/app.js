@@ -1,9 +1,10 @@
-import { get, run } from './http.js';
+import { get, post, run } from './http.js';
 import { mount } from './form.js';
 import { editor } from './request.js';
 import { status } from './status.js';
 import { download } from './download.js';
 import { present } from './result.js';
+import { presentTraining, presentVerify, presentTrainFailure } from './fineline.js';
 import { bindAsset } from './asset.js';
 const byId = id => document.getElementById(id);
 const form = byId('controls');
@@ -38,10 +39,7 @@ async function process(input) {
   try {
     const data = await run(input);
     if (id !== revision) return;
-    present(target, data, input, replacement => {
-      set(replacement);
-      return process(replacement);
-    });
+    present(target, data);
     output = data;
     save.disabled = false;
     message('处理完成');
@@ -61,6 +59,21 @@ async function reset() {
     reportFor(error, id);
   }
 }
+async function train(input, onTrained) {
+  const id = ++revision;
+  save.disabled = true;
+  message('细线训练中…');
+  try {
+    const data = await post('/api/fineline/train', input);
+    if (id !== revision) return;
+    presentTraining(target, data, onTrained?.(data));
+    message('细线训练完成');
+  } catch (error) {
+    if (id !== revision) return;
+    report(error);
+    if (error.data?.pairs || error.data?.conflicts) presentTrainFailure(target, error.data);
+  }
+}
 form.addEventListener('submit', event => {
   event.preventDefault();
   try {
@@ -70,6 +83,46 @@ form.addEventListener('submit', event => {
   }
 });
 byId('demo').addEventListener('click', reset);
+byId('fineline-demo').addEventListener('click', async () => {
+  const id = ++revision;
+  try {
+    message('载入细线演示…');
+    const bundle = await get('/api/fineline/demo');
+    if (id !== revision) return;
+    set(bundle.train);
+    await train(bundle.train, data => () => {
+      const next = {
+        ...bundle.run,
+        fineline: {
+          ...bundle.run.fineline,
+          setting: data.setting
+        }
+      };
+      set(next);
+      return process(next);
+    });
+  } catch (error) {
+    reportFor(error, id);
+  }
+});
+byId('fineline-train').addEventListener('click', () => {
+  try {
+    train(edit.read());
+  } catch (error) {
+    report(error);
+  }
+});
+byId('fineline-verify').addEventListener('click', async () => {
+  const id = ++revision;
+  try {
+    const data = await post('/api/fineline/verify', edit.read());
+    if (id !== revision) return;
+    presentVerify(target, data);
+    message(data.valid ? '细线设置记录有效' : '细线设置记录已失效', !data.valid);
+  } catch (error) {
+    reportFor(error, id);
+  }
+});
 save.addEventListener('click', () => download('focus-strata-result.json', JSON.stringify(output, null, 2)));
 bindAsset(byId('asset'), edit.read, set, process, report);
 reset();
