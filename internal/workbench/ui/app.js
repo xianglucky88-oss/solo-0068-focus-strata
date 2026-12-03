@@ -1,4 +1,5 @@
 import { get, run } from './http.js';
+import './calib.js';
 import { mount } from './form.js';
 import { editor } from './request.js';
 import { status } from './status.js';

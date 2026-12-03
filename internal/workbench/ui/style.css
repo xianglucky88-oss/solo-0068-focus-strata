@@ -146,6 +146,18 @@ a {
   overflow:auto;
 }
 
+.divider {
+  border:0;
+  border-top:1px solid #43555a;
+  margin:1.6rem 0;
+}
+
+#calib-request {
+  min-height:16rem;
+  font-family:ui-monospace,monospace;
+  font-size:.85rem;
+}
+
 .error {
   color:#ffb9a7;
 }

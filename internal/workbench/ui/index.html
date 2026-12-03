@@ -42,6 +42,27 @@
           <p>等待处理结果</p>
         </section>
       </div>
+      <hr class="divider">
+      <div class="layout">
+        <section aria-label="灰阶卡校准输入">
+          <div class="toolbar">
+            <button id="calib-demo" type="button">载入校准演示</button>
+            <button id="calib-run" type="button">运行校准合成</button>
+            <button id="calib-save" type="button" disabled>下载校准结果</button>
+            <span id="calib-status" role="status"></span>
+          </div>
+          <details>
+            <summary>校准请求 JSON（焦层平移、卡阶框、平坦色块）</summary>
+            <label>
+              校准处理请求
+              <textarea id="calib-request" rows="10" spellcheck="false"></textarea>
+            </label>
+          </details>
+        </section>
+        <section id="calib-result" aria-label="校准合成结果" aria-live="polite">
+          <p>等待校准结果</p>
+        </section>
+      </div>
     </main>
     <script type="module" src="/app.js"></script>
   </body>
