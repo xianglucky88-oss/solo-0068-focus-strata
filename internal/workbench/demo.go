@@ -10,5 +10,5 @@ func demo() request {
 		}
 		planes = append(planes, Plane{[]string{"01-front.png", "02-middle.png", "03-back.png"}[i], b})
 	}
-	return request{planes, 6, 3, "soft", 4.5}
+	return request{Planes: planes, Shift: 6, Radius: 3, Mode: "soft", Sharpness: 4.5}
 }

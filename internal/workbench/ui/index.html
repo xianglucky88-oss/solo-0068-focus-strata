@@ -16,6 +16,7 @@
     <main class="shell">
       <div class="toolbar">
         <button id="demo" type="button">载入演示</button>
+        <button id="dual-demo" type="button">载入双通道定量演示</button>
         <button form="controls" id="run">运行处理</button>
         <button id="save" type="button" disabled>下载结果</button>
         <span id="status" role="status"></span>
@@ -26,6 +27,10 @@
           <div id="asset">
             <label>载入同尺寸 PNG 序列<input type="file" accept=".png,image/png" id="media" multiple></label>
           </div>
+          <details id="calibration-help">
+            <summary>双通道定量合成校准</summary>
+            <p>在高级 JSON 的 <code>calibration</code> 中提供暗场、纯红、纯绿三个校准区（原片像素坐标与宽高，纯红/纯绿另给已知线性 8 位强度 <code>intensity</code>）。校准区内不得有饱和样点。两种颜色响应无法区分时，本组不发布双通道成品，普通 RGB 合成仍可在不含 <code>calibration</code> 时使用。</p>
+          </details>
           <details>
             <summary>高级 JSON 输入</summary>
             <label>

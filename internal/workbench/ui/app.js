@@ -4,6 +4,7 @@ import { editor } from './request.js';
 import { status } from './status.js';
 import { download } from './download.js';
 import { present } from './result.js';
+import { presentDual } from './dual-result.js';
 import { bindAsset } from './asset.js';
 const byId = id => document.getElementById(id);
 const form = byId('controls');
@@ -38,13 +39,17 @@ async function process(input) {
   try {
     const data = await run(input);
     if (id !== revision) return;
-    present(target, data, input, replacement => {
-      set(replacement);
-      return process(replacement);
-    });
+    if (data.composite && data.red && data.green) {
+      presentDual(target, data);
+    } else {
+      present(target, data, input, replacement => {
+        set(replacement);
+        return process(replacement);
+      });
+    }
     output = data;
     save.disabled = false;
-    message('处理完成');
+    message(input.calibration ? '双通道定量合成完成' : '处理完成');
   } catch (error) {
     reportFor(error, id);
   }
@@ -70,6 +75,18 @@ form.addEventListener('submit', event => {
   }
 });
 byId('demo').addEventListener('click', reset);
+byId('dual-demo').addEventListener('click', async () => {
+  const id = ++revision;
+  try {
+    const input = await get('/api/dual-demo');
+    if (id === revision) {
+      set(input);
+      await process(input);
+    }
+  } catch (error) {
+    reportFor(error, id);
+  }
+});
 save.addEventListener('click', () => download('focus-strata-result.json', JSON.stringify(output, null, 2)));
 bindAsset(byId('asset'), edit.read, set, process, report);
 reset();
