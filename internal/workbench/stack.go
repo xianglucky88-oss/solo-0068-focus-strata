@@ -6,10 +6,23 @@ import (
 )
 
 type frame struct {
-	name  string
-	rgb   *image.NRGBA
-	light []float64
-	shift offset
+	name    string
+	id      string
+	z       float64
+	hasZ    bool
+	rgb     *image.NRGBA
+	light   []float64
+	shift   offset
+	flipX   bool
+	crop    image.Point
+	markPts [2]image.Point
+}
+
+func (f frame) identity() string {
+	if f.id != "" {
+		return f.id
+	}
+	return f.name
 }
 
 func load(planes []Plane) ([]frame, error) {
@@ -19,10 +32,14 @@ func load(planes []Plane) ([]frame, error) {
 		if err != nil {
 			return nil, fmt.Errorf("%s：%w", p.Name, err)
 		}
-		if len(out) > 0 && img.Bounds() != out[0].rgb.Bounds() {
-			return nil, fmt.Errorf("%s 的图像尺寸与参考帧不一致", p.Name)
+		f := frame{name: p.Name, id: p.ID, rgb: img, light: luminance(img)}
+		if p.Z != nil {
+			f.z, f.hasZ = *p.Z, true
 		}
-		out = append(out, frame{name: p.Name, rgb: img, light: luminance(img)})
+		for k, m := range p.Marks {
+			f.markPts[k] = image.Pt(m.X, m.Y)
+		}
+		out = append(out, f)
 	}
 	return out, nil
 }

@@ -7,11 +7,18 @@ func validate(r request) error {
 		return fmt.Errorf("焦平面数量或融合参数超出范围")
 	}
 	names := map[string]bool{}
+	ids := map[string]bool{}
 	for _, p := range r.Planes {
 		if p.Name == "" || names[p.Name] {
 			return fmt.Errorf("文件名不能为空或重复")
 		}
 		names[p.Name] = true
+		if p.ID != "" {
+			if ids[p.ID] {
+				return fmt.Errorf("原片身份 ID 不能重复")
+			}
+			ids[p.ID] = true
+		}
 	}
 	return nil
 }

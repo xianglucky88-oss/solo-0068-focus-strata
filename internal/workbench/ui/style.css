@@ -159,3 +159,42 @@ output {
     grid-template-columns:1fr;
   }
 }
+
+.length-summary {
+  display:flex;
+  gap:1rem;
+  flex-wrap:wrap;
+  margin-block:1rem;
+}
+
+.stat-box {
+  flex:1 1 9rem;
+  border:1px solid #43555a;
+  border-radius:.5rem;
+  padding:.8rem 1rem;
+  display:grid;
+  gap:.25rem;
+  background:#10191d;
+}
+
+.stat-box strong {
+  font-size:1.4rem;
+  font-variant-numeric:tabular-nums;
+}
+
+.stat-box span {
+  color:#c6d0cc;
+  font-size:.9rem;
+}
+
+section[aria-label="斜测线测量结果"] {
+  grid-column:1 / -1;
+}
+
+section[aria-label="斜测线测量结果"] h3 {
+  margin-top:1.4rem;
+}
+
+details h3 {
+  margin-top:1rem;
+}
